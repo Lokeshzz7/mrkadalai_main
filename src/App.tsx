@@ -6,7 +6,7 @@ import MenuPage from './pages/MenuPage';
 import ContactPage from './pages/ContactPage';
 import OwnAFractionPage from './pages/OwnAFractionPage';
 
-// Page transition variants
+// Page transition variants (remains the same)
 const pageVariants = {
   initial: {
     opacity: 0,
@@ -63,6 +63,7 @@ function AnimatedRoutes() {
             </motion.div>
           } 
         />
+        {/* NEW SHOP ROUTE */}
         <Route 
           path="/shop" 
           element={
@@ -74,7 +75,8 @@ function AnimatedRoutes() {
               transition={pageTransition}
             >
               <div className="min-h-screen bg-gray-900 flex items-center justify-center">
-                <div className="text-white text-4xl font-ulm">Shop Page - Coming Soon</div>
+                {/* Ensure text is responsive */}
+                <div className="text-white text-3xl sm:text-4xl lg:text-5xl font-ulm p-4 text-center">Shop Page - Coming Soon</div>
               </div>
             </motion.div>
           } 

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom'; // Added for Mobile Nav Links
 import NavigationBar from '../components/NavigationBar';
 
 export type IMenuPageProps = object;
@@ -12,123 +13,204 @@ const categories = [
 ];
 
 const menuItems = {
-  'Lunch Combos': [
+  "Lunch Combos": [
     {
       id: 1,
+
       name: "Veg Fried Rice",
+
       description: "Fried Rice, seasoning, vegetables, oil, salt, spices.",
+
       price: "₹130",
-      image: "/assets/ab2e9293-71ab-40d2-817d-62a36088c773.png"
+
+      image: "/assets/ab2e9293-71ab-40d2-817d-62a36088c773.png",
     },
+
     {
       id: 2,
+
       name: "Chicken Biryani",
+
       description: "Basmati rice, chicken, spices, yogurt, onions.",
+
       price: "₹180",
-      image: "/assets/8b9f2a23-e32f-42d4-b26c-1e72c3ebfea5.png"
+
+      image: "/assets/8b9f2a23-e32f-42d4-b26c-1e72c3ebfea5.png",
     },
+
     {
       id: 3,
+
       name: "Paneer Butter Masala",
+
       description: "Paneer, tomatoes, cream, butter, spices.",
+
       price: "₹160",
-      image: "/assets/16af8e06-a05e-4598-8ef0-8f027242d12b.png"
-    }
+
+      image: "/assets/16af8e06-a05e-4598-8ef0-8f027242d12b.png",
+    },
   ],
-  'Quick Bites': [
+
+  "Quick Bites": [
     {
       id: 4,
+
       name: "Peri Peri Corn",
+
       description: "Corn, seasoning, vegetables, oil, salt, spices.",
+
       price: "₹70",
-      image: "/assets/16af8e06-a05e-4598-8ef0-8f027242d12b.png"
+
+      image: "/assets/16af8e06-a05e-4598-8ef0-8f027242d12b.png",
     },
+
     {
       id: 5,
+
       name: "Samosa",
+
       description: "Crispy pastry filled with spiced potatoes.",
+
       price: "₹25",
-      image: "/assets/b046501f-25d9-4ffe-9156-7dcf95030646.png"
-    }
+
+      image: "/assets/b046501f-25d9-4ffe-9156-7dcf95030646.png",
+    },
   ],
-  'Desserts': [
+
+  Desserts: [
     {
       id: 6,
+
       name: "Gulab Jamun",
+
       description: "Sweet milk dumplings in sugar syrup.",
+
       price: "₹50",
-      image: "/assets/ab2e9293-71ab-40d2-817d-62a36088c773.png"
+
+      image: "/assets/ab2e9293-71ab-40d2-817d-62a36088c773.png",
     },
+
     {
       id: 7,
+
       name: "Rasgulla",
+
       description: "Soft cottage cheese balls in sugar syrup.",
+
       price: "₹45",
-      image: "/assets/8b9f2a23-e32f-42d4-b26c-1e72c3ebfea5.png"
-    }
+
+      image: "/assets/8b9f2a23-e32f-42d4-b26c-1e72c3ebfea5.png",
+    },
   ],
-  'Kulfis': [
+
+  Kulfis: [
     {
       id: 8,
+
       name: "Malai Kulfi",
+
       description: "Traditional Indian ice cream with cardamom.",
+
       price: "₹60",
-      image: "/assets/16af8e06-a05e-4598-8ef0-8f027242d12b.png"
+
+      image: "/assets/16af8e06-a05e-4598-8ef0-8f027242d12b.png",
     },
+
     {
       id: 9,
+
       name: "Pista Kulfi",
+
       description: "Pistachio flavored frozen dessert.",
+
       price: "₹70",
-      image: "/assets/b046501f-25d9-4ffe-9156-7dcf95030646.png"
-    }
+
+      image: "/assets/b046501f-25d9-4ffe-9156-7dcf95030646.png",
+    },
   ],
-  'Beverages': [
+
+  Beverages: [
     {
       id: 10,
+
       name: "Tea",
+
       description: "Water, tea leaves, milk, sugar, spices.",
+
       price: "₹30",
-      image: "/assets/ab2e9293-71ab-40d2-817d-62a36088c773.png"
+
+      image: "/assets/ab2e9293-71ab-40d2-817d-62a36088c773.png",
     },
+
     {
       id: 11,
+
       name: "Coffee",
+
       description: "Coffee powder, water, milk, sugar.",
+
       price: "₹30",
-      image: "/assets/8b9f2a23-e32f-42d4-b26c-1e72c3ebfea5.png"
+
+      image: "/assets/8b9f2a23-e32f-42d4-b26c-1e72c3ebfea5.png",
     },
+
     {
       id: 12,
+
       name: "Goli Soda",
+
       description: "Carbonated water, sugar, lemon, salt, flavoring.",
+
       price: "₹40",
-      image: "/assets/16af8e06-a05e-4598-8ef0-8f027242d12b.png"
+
+      image: "/assets/16af8e06-a05e-4598-8ef0-8f027242d12b.png",
     },
+
     {
       id: 13,
+
       name: "Rose Milk",
+
       description: "Rose syrup, milk, sugar, cream, cardamom, nuts.",
+
       price: "₹70",
-      image: "/assets/b046501f-25d9-4ffe-9156-7dcf95030646.png"
-    }
-  ]
+
+      image: "/assets/b046501f-25d9-4ffe-9156-7dcf95030646.png",
+    },
+  ],
 };
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export default function MenuPage(_props: IMenuPageProps) {
   const [activeCategory, setActiveCategory] = useState('Lunch Combos');
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
 
-  // Scroll detection to update active category
+  const navigate = useNavigate(); // Initialize useNavigate
+
+  const handleNavigation = (path: string) => {
+    navigate(path);
+    setIsMobileMenuOpen(false); // Close menu on link click
+  };
+
+  const MobileNavLink: React.FC<{ path: string; label: string }> = ({ path, label }) => (
+    <div
+      className="font-ulm text-3xl text-white py-4 cursor-pointer hover:text-primary-gold transition-colors duration-300"
+      onClick={() => handleNavigation(path)}
+    >
+      {label}
+    </div>
+  );
+  
+  // Scroll detection to update active category (logic remains the same)
   useEffect(() => {
     const handleScroll = () => {
       const scrollContainer = document.querySelector('.menu-scroll-container');
       if (!scrollContainer) return;
 
       const containerTop = scrollContainer.getBoundingClientRect().top;
-      const threshold = containerTop + 150; // Threshold for considering a section active
+      const threshold = containerTop + 150; 
       
-      // Find which category section is currently most visible
       for (let i = 0; i < categories.length; i++) {
         const category = categories[i];
         const element = document.getElementById(`category-${category.toLowerCase().replace(' ', '-')}`);
@@ -140,9 +222,7 @@ export default function MenuPage(_props: IMenuPageProps) {
             ? document.getElementById(`category-${nextCategory.toLowerCase().replace(' ', '-')}`)
             : null;
           
-          // Check if this section is currently in the active zone
           if (rect.top <= threshold) {
-            // If there's a next section, check if we've scrolled past this one
             if (nextElement) {
               const nextRect = nextElement.getBoundingClientRect();
               if (nextRect.top > threshold) {
@@ -150,7 +230,6 @@ export default function MenuPage(_props: IMenuPageProps) {
                 break;
               }
             } else {
-              // This is the last section
               setActiveCategory(category);
               break;
             }
@@ -162,7 +241,6 @@ export default function MenuPage(_props: IMenuPageProps) {
     const scrollContainer = document.querySelector('.menu-scroll-container');
     if (scrollContainer) {
       scrollContainer.addEventListener('scroll', handleScroll);
-      // Call once to set initial state
       handleScroll();
       return () => scrollContainer.removeEventListener('scroll', handleScroll);
     }
@@ -170,6 +248,40 @@ export default function MenuPage(_props: IMenuPageProps) {
 
   return (
     <div className="w-full min-h-screen bg-primary-dark flex flex-col lg:flex-row">
+      
+      {/* --- Mobile Full-Screen Overlay Menu --- */}
+      {isMobileMenuOpen && (
+        <div 
+          className="fixed inset-0 bg-gray-900 bg-opacity-95 z-50 flex flex-col items-center justify-center p-8"
+        >
+          <div className="flex flex-col items-center space-y-6">
+            <MobileNavLink path="/" label="Home" />
+            <MobileNavLink path="/menu" label="Menu" />
+            <MobileNavLink path="/shop" label="Shop" />
+            <MobileNavLink path="/contact" label="Contact Us" />
+            
+            <div 
+              className="w-64 h-16 rounded-3xl bg-white mt-8 flex flex-col justify-center items-center cursor-pointer hover:bg-primary-gold transition-colors duration-300 group"
+              onClick={() => handleNavigation('/invest')}
+            >
+              <div className="font-ulm text-2xl whitespace-nowrap text-black group-hover:text-white tracking-tight font-medium">
+                Own a Fraction
+              </div>
+            </div>
+          </div>
+          
+          <button 
+            onClick={toggleMobileMenu}
+            className="absolute top-6 right-6 p-2 text-white focus:outline-none"
+          >
+            <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      )}
+      {/* --- END Mobile Full-Screen Overlay Menu --- */}
+
       {/* Left Panel - Hero Section */}
       <div className="w-full lg:w-1/2 h-64 sm:h-80 lg:h-screen relative">
         <div 
@@ -177,50 +289,35 @@ export default function MenuPage(_props: IMenuPageProps) {
           style={{ backgroundImage: "url('/assets/5e25bc7b-f834-4577-b67b-3b3086104fd7.png')" }}
         >
           <div className="w-full h-full bg-black bg-opacity-30 flex flex-col justify-between items-start p-4 lg:p-0">
-            <div className="flex flex-col items-start w-full lg:flex-1 lg:justify-center">
-              {/* Logo Section */}
+            <div className="flex flex-col items-center w-full lg:flex-1 lg:justify-center">
+              {/* Logo Section - Uses /assets/logo.png */}
               <div className="flex justify-center w-full mt-4 lg:mt-11">
-                <div className="relative w-16 h-16 sm:w-20 sm:h-20 lg:w-25 lg:h-25">
+                <div className="relative w-[15vw] h-[15vw] max-w-[100px] max-h-[100px] md:w-[10vw] md:h-[10vw] md:max-w-[150px] md:max-h-[150px]">
                   <img 
-                    src="/assets/534c2e1e-871a-4d05-910d-c7b473c03828.png" 
-                    className="w-12 h-12 sm:w-16 sm:h-16 lg:w-20 lg:h-20 absolute top-1 left-1 sm:top-2 sm:left-2 lg:top-2.5 lg:left-2.5"
+                    src="/assets/logo.png" 
+                    className="w-full h-full absolute p-2 md:p-3"
                     alt="MrKadalai Logo"
                   />
-                  <div className="w-16 h-16 sm:w-20 sm:h-20 lg:w-25 lg:h-25 overflow-hidden absolute top-0 left-0">
-                    <div 
-                      className="absolute top-6 left-5 sm:top-7 sm:left-6 lg:top-9 lg:left-8 flex justify-start items-start w-6 h-6 sm:w-8 sm:h-8 lg:w-9 lg:h-9 bg-cover bg-center bg-no-repeat"
-                      style={{ backgroundImage: "url('/assets/90003755-6a21-4563-b0d9-0178d97f5afc.png')" }}
-                    >
-                      {/* Logo icon elements */}
-                      <div className="mt-5 ml-0.5 sm:mt-6 sm:ml-1 lg:mt-8 lg:ml-1 flex justify-center items-center w-1 h-1">
-                        <img 
-                          src="/assets/c4b0bd36-1e9c-4ab7-9ac0-45d2037c3ad8.png" 
-                          className="w-1 h-1"
-                          alt=""
-                        />
-                      </div>
-                    </div>
-                  </div>
                 </div>
               </div>
 
-              {/* Tagline */}
+              {/* Tagline - FLUID TYPOGRAPHY */}
               <div className="flex justify-center w-full mt-8 lg:mt-32">
-                <div className="font-satisfy text-2xl sm:text-3xl md:text-4xl lg:text-6xl text-primary-gold tracking-tight font-normal text-center">
+                <div className="font-satisfy text-center text-[min(4vw,40px)] md:text-[min(3vw,64px)] lg:text-6xl text-primary-gold tracking-tight font-normal">
                   <span>Dive into</span>
                 </div>
               </div>
 
-              {/* Main Title */}
+              {/* Main Title - FLUID TYPOGRAPHY */}
               <div className="flex justify-center w-full mt-4 lg:mt-11">
-                <div className="font-ulm text-3xl sm:text-4xl md:text-5xl lg:text-8xl text-white tracking-tight font-medium text-center">
+                <div className="font-ulm text-center text-[min(10vw,80px)] md:text-[min(8vw,128px)] lg:text-8xl text-white tracking-tight font-medium">
                   <span>Our Menu</span>
                 </div>
               </div>
             </div>
 
-            {/* Navigation Bar - Bottom */}
-            <div className="hidden lg:flex justify-center w-full mb-8">
+            {/* Navigation Bar - Bottom (Desktop only) */}
+            <div className="hidden lg:flex justify-center w-full mb-8 z-20">
               <NavigationBar />
             </div>
           </div>
@@ -229,22 +326,26 @@ export default function MenuPage(_props: IMenuPageProps) {
 
       {/* Right Panel - Continuous Scroll Menu Content */}
       <div className="w-full lg:w-1/2 min-h-screen lg:h-screen bg-primary-dark flex flex-col">
-        {/* Mobile Navigation */}
-        <div className="lg:hidden p-4">
-          <NavigationBar />
+        {/* Mobile Navigation - POSITIONED CORRECTLY */}
+        <div className="lg:hidden p-4 z-30"> 
+          <NavigationBar 
+            isMobileOpen={isMobileMenuOpen} 
+            onMobileToggle={toggleMobileMenu}
+          />
         </div>
 
-        {/* Category Navigation */}
-        <div className="flex items-center overflow-x-auto space-x-2 sm:space-x-4 p-4 sm:p-6 lg:p-8 pb-2 lg:pb-4 scrollbar-hide">
+        {/* Category Navigation - IMPROVED SCROLLING/SIZING (Sticky on mobile) */}
+        <div className="flex items-center overflow-x-auto space-x-2 sm:space-x-4 p-4 sm:p-6 lg:p-8 pb-2 lg:pb-4 border-b border-gray-700 z-10 sticky top-0 bg-primary-dark/95 backdrop-blur-sm">
           {categories.map((category) => (
             <button
               key={category}
               onClick={() => {
                 const element = document.getElementById(`category-${category.toLowerCase().replace(' ', '-')}`);
-                element?.scrollIntoView({ behavior: 'smooth' });
+                // Scrolls to the element within the menu-scroll-container, adjusting for sticky elements
+                document.querySelector('.menu-scroll-container')?.scrollTo({ top: element!.offsetTop, behavior: 'smooth' });
                 setActiveCategory(category);
               }}
-              className={`font-ulm text-sm sm:text-base lg:text-lg font-medium transition-all duration-300 whitespace-nowrap px-2 py-1 rounded ${
+              className={`font-ulm text-sm sm:text-base lg:text-lg font-medium transition-all duration-300 whitespace-nowrap px-3 py-1.5 rounded-full ${
                 activeCategory === category 
                   ? 'text-primary-gold font-extrabold bg-primary-gold bg-opacity-10' 
                   : 'text-white hover:text-primary-gold hover:font-semibold'
@@ -256,17 +357,17 @@ export default function MenuPage(_props: IMenuPageProps) {
         </div>
 
         {/* Continuous Scrollable Menu Items */}
-        <div className="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 pb-4 lg:pb-8 menu-scroll-container">
+        <div className="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 pb-4 lg:pb-8 menu-scroll-container pt-4">
           <div className="space-y-8 lg:space-y-16">
             {categories.map((category) => (
-              <div key={category} id={`category-${category.toLowerCase().replace(' ', '-')}`} className="scroll-mt-4">
+              <div key={category} id={`category-${category.toLowerCase().replace(' ', '-')}`} className="scroll-mt-[100px]"> {/* Increased scroll-mt for better targeting */}
                 <h2 className="font-satisfy text-2xl sm:text-3xl lg:text-4xl text-primary-gold mb-6 lg:mb-12 sticky top-0 bg-primary-dark py-2 lg:py-4 z-10">
                   {category}
                 </h2>
                 
                 <div className="space-y-6 lg:space-y-12">
                   {menuItems[category as keyof typeof menuItems]?.map((item) => (
-                    <div key={item.id} className="flex flex-col sm:flex-row items-start space-y-4 sm:space-y-0 sm:space-x-4 bg-gray-800 bg-opacity-30 p-4 rounded-lg">
+                    <div key={item.id} className="flex flex-col sm:flex-row items-start space-y-4 sm:space-y-0 sm:space-x-6 bg-gray-800 bg-opacity-30 p-4 rounded-xl shadow-lg">
                       <img
                         src={item.image}
                         alt={item.name}
@@ -280,7 +381,7 @@ export default function MenuPage(_props: IMenuPageProps) {
                           {item.description}
                         </p>
                       </div>
-                      <div className="flex-shrink-0 sm:ml-4 self-start sm:self-center">
+                      <div className="flex-shrink-0 sm:ml-4 self-end sm:self-center">
                         <span className="font-ulm text-lg sm:text-xl lg:text-2xl text-primary-gold font-bold">
                           {item.price}
                         </span>
