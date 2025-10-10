@@ -34,7 +34,7 @@ const LandingPage: React.FC<ILandingPageProps> = () => {
         >
           <div className="flex flex-col items-center space-y-6">
             <MobileNavLink path="/" label="Home" />
-            <MobileNavLink path="/menu" label="Menu" />
+            {/* <MobileNavLink path="/menu" label="Menu" /> */}
             <MobileNavLink path="/shop" label="Shop" /> {/* NEW SHOP LINK */}
             <MobileNavLink path="/contact" label="Contact Us" />
             

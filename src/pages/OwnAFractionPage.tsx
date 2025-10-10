@@ -239,7 +239,7 @@ export default function OwnAFractionPage(_props: IOwnAFractionPageProps) {
           <div className="fixed inset-0 bg-gray-900 bg-opacity-95 z-50 flex flex-col items-center justify-center p-8">
             <div className="flex flex-col items-center space-y-6">
               <MobileNavLink path="/" label="Home" />
-              <MobileNavLink path="/menu" label="Menu" />
+              {/* <MobileNavLink path="/menu" label="Menu" /> */}
               <MobileNavLink path="/shop" label="Shop" />
               <MobileNavLink path="/contact" label="Contact Us" />
 

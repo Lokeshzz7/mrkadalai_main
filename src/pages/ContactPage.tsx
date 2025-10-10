@@ -54,7 +54,7 @@ export default function ContactPage(_props: IContactPageProps) {
         >
           <div className="flex flex-col items-center space-y-6">
             <MobileNavLink path="/" label="Home" />
-            <MobileNavLink path="/menu" label="Menu" />
+            {/* <MobileNavLink path="/menu" label="Menu" /> */}
             <MobileNavLink path="/shop" label="Shop" />
             <MobileNavLink path="/contact" label="Contact Us" />
             
@@ -103,7 +103,7 @@ export default function ContactPage(_props: IContactPageProps) {
               </div>
 
               {/* Main Title - FLUID TYPOGRAPHY */}
-              <div className="flex justify-center w-full mt-8 lg:mt-60">
+              <div className="flex justify-center w-full mt-8 lg:mt-8">
                 <div className="font-ulm text-center text-[min(10vw,48px)] lg:text-6xl text-white tracking-tight font-bold">
                   <span>Contact Us</span>
                 </div>

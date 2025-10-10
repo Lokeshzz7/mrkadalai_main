@@ -38,12 +38,12 @@ export default function NavigationBar({ className = "", isMobileOpen = false, on
 
   return (
     // The max-w-5xl helps center the bar on very large screens
-    <div className={`w-full max-w-5xl ${className} relative`}>
+    <div className={`w-full max-w-4xl ${className} relative`}>
       {/* Desktop/Tablet Navigation Bar - Visible on Large Screens */}
       <div className="hidden lg:flex w-full h-20 lg:h-28 rounded-[50px] bg-white mx-auto justify-between items-center px-4 md:px-14 shadow-lg">
         <NavItem path="/" label="Home" />
-        <NavItem path="/menu" label="Menu" />
-        <NavItem path="/shop" label="Shop" /> {/* NEW SHOP ITEM */}
+        {/* The 'Menu' NavItem has been removed from here: <NavItem path="/menu" label="Menu" /> */}
+        <NavItem path="/shop" label="Shop" /> 
         <NavItem path="/contact" label="Contact Us" />
         <ActionButton path="/invest" label="Own a Fraction" />
       </div>

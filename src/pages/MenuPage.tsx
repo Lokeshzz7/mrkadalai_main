@@ -256,7 +256,7 @@ export default function MenuPage(_props: IMenuPageProps) {
         >
           <div className="flex flex-col items-center space-y-6">
             <MobileNavLink path="/" label="Home" />
-            <MobileNavLink path="/menu" label="Menu" />
+            {/* <MobileNavLink path="/menu" label="Menu" /> */}
             <MobileNavLink path="/shop" label="Shop" />
             <MobileNavLink path="/contact" label="Contact Us" />
             
