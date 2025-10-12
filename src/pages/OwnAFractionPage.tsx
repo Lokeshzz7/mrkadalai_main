@@ -181,6 +181,15 @@ export default function OwnAFractionPage(_props: IOwnAFractionPageProps) {
                 </div>
               </div>
             </div>
+            <button 
+            onClick={toggleMobileMenu}
+            className="absolute top-6 right-6 p-2 text-white focus:outline-none z-50"
+            style={{ pointerEvents: 'auto' }}
+          >
+            <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
           </div>
         )}
 
