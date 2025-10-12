@@ -293,7 +293,7 @@ export default function MenuPage(_props: IMenuPageProps) {
             <div className="flex flex-col items-center w-full lg:flex-1 lg:justify-center">
               {/* Logo Section - Uses /assets/logo.png */}
               <div className="flex justify-center w-full mt-4 lg:mt-11">
-                <div className="relative w-[15vw] h-[15vw] max-w-[100px] max-h-[100px] md:w-[10vw] md:h-[10vw] md:max-w-[150px] md:max-h-[150px]">
+                <div className="relative w-[25vw] h-[25vw] max-w-[150px] max-h-[150px] md:w-[15vw] md:h-[15vw] md:max-w-[200px] md:max-h-[200px]">
                   <img 
                     src="/assets/logo.png" 
                     className="w-full h-full absolute p-2 md:p-3"

@@ -15,9 +15,9 @@ export default function PlanCard({ plan, onClick }: PlanCardProps) {
       }
     : {};
 
-  const cardClassName = plan.cardImage 
-    ? "relative h-56 w-60 flex-shrink-0 rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 transform hover:scale-105"
-    : "relative h-56 w-60 flex-shrink-0 rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 transform hover:scale-105 bg-gradient-to-br from-gray-800 to-gray-900";
+const cardClassName = plan.cardImage 
+  ? "relative h-56 w-full sm:w-60 sm:gap-4 flex-shrink-0 rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 transform hover:scale-105"
+  : "relative h-56 w-full sm:w-60 sm:gap-4 flex-shrink-0 rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 transform hover:scale-105 bg-gradient-to-br from-gray-800 to-gray-900";
 
   return (
     <motion.div

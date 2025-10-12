@@ -203,7 +203,8 @@ export default function OwnAFractionPage(_props: IOwnAFractionPageProps) {
               <div className="flex flex-col items-center w-full lg:flex-1 lg:justify-center">
                 {/* Logo Section */}
                 <div className="flex justify-center w-full mt-16 lg:mt-6 mb-8 lg:mb-32 relative">
-                  <div className="relative w-[15vw] h-[15vw] max-w-[100px] max-h-[100px] md:w-[10vw] md:h-[10vw] md:max-w-[150px] md:max-h-[150px] z-10">
+                  {/* <div className="relative w-[15vw] h-[15vw] max-w-[100px] max-h-[100px] md:w-[10vw] md:h-[10vw] md:max-w-[150px] md:max-h-[150px] z-10"> */}
+                  <div className="relative w-[25vw] h-[25vw] max-w-[120px] max-h-[120px] md:w-[10vw] md:h-[10vw] md:max-w-[150px] md:max-h-[150px]">
                     <img
                       src="/assets/logo.png"
                       className="w-full h-full absolute p-2 md:p-3"
@@ -259,7 +260,7 @@ export default function OwnAFractionPage(_props: IOwnAFractionPageProps) {
 
             {/* Investment Plan Cards - Horizontal Scroll */}
             <div className="mb-6 lg:mb-10">
-              <div className="flex flex-nowrap overflow-x-auto gap-4 lg:gap-6 pb-4 scrollbar-hide">
+             <div className="flex flex-col items-center sm:flex-row sm:flex-nowrap sm:overflow-x-auto gap-4 lg:gap-6 pb-4 sm:scrollbar-hide">
                 {investmentPlans.map((plan) => (
                   <PlanCard
                     key={plan.id}
