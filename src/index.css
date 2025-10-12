@@ -9,10 +9,53 @@
   }
 }
 
+/* CRITICAL: Prevent text cursor everywhere */
+* {
+  cursor: default !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+}
+
+/* Allow text cursor ONLY on form inputs */
+input,
+textarea,
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="search"] {
+  cursor: text !important;
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+}
+
+/* Pointer cursor for ALL clickable elements */
+a,
+button,
+[role="button"],
+[onclick],
+.cursor-pointer,
+div[onClick],
+img {
+  cursor: pointer !important;
+}
+
+/* Ensure images have pointer cursor */
+img {
+  pointer-events: auto;
+  cursor: pointer !important;
+  user-select: none !important;
+}
+
 /* Custom components */
 @layer components {
   .btn {
-    @apply px-6 py-3 rounded-lg font-medium transition-all duration-300 cursor-pointer;
+    @apply px-6 py-3 rounded-lg font-medium transition-all duration-300;
+    cursor: pointer !important;
   }
   
   .btn-primary {

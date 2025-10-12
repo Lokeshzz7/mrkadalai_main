@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useNavigate } from "react-router-dom"; // Added for Mobile Nav Links
+import { useNavigate } from "react-router-dom";
 
 import PlanDetailView from "../components/PlanDetailView";
 import NavigationBar from "../components/NavigationBar";
@@ -8,7 +8,6 @@ import PlanCard from "../components/PlanCard";
 
 export type IOwnAFractionPageProps = object;
 
-// ... (InvestmentPlan interface and investmentPlans data remain the same) ...
 export interface InvestmentPlan {
   id: string;
   name: string;
@@ -26,165 +25,97 @@ export interface InvestmentPlan {
 const investmentPlans: InvestmentPlan[] = [
   {
     id: "ultimate",
-
     name: "Ultimate",
-
     price: "₹7,50,000",
-
-    backgroundImage: "/assets/5d94c092-69f5-4d7d-83ee-4b89bb6d730b.png", // Ultimate background image
-
-    cardImage: "/assets/5d94c092-69f5-4d7d-83ee-4b89bb6d730b.png", // Using same as background
-
-    description:
-      "Ultimate investment package with maximum returns and complete business ownership benefits.",
-
+    backgroundImage: "/assets/5d94c092-69f5-4d7d-83ee-4b89bb6d730b.png",
+    cardImage: "/assets/5d94c092-69f5-4d7d-83ee-4b89bb6d730b.png",
+    description: "Ultimate investment package with maximum returns and complete business ownership benefits.",
     features: [
       "Complete ownership control",
-
       "Maximum profit sharing",
-
       "Exclusive brand rights",
-
       "Dedicated management team",
-
       "Full marketing control",
-
       "VIP training & support",
     ],
-
     roi: "40-50%",
-
     duration: "12-18 months",
-
     fractionsAvailable: 2,
-
     roiAmount: "₹3,00,000",
   },
-
   {
     id: "premium",
-
     name: "Premium",
-
     price: "₹3,00,000",
-
-    backgroundImage: "/assets/770ea4ab-9e8d-4a02-b89e-328c54801e6d.png", // Premium plan bg image
-
-    cardImage: "/assets/770ea4ab-9e8d-4a02-b89e-328c54801e6d.png", // Using same as background
-
-    description:
-      "Premium investment tier with enhanced returns and comprehensive business support.",
-
+    backgroundImage: "/assets/770ea4ab-9e8d-4a02-b89e-328c54801e6d.png",
+    cardImage: "/assets/770ea4ab-9e8d-4a02-b89e-328c54801e6d.png",
+    description: "Premium investment tier with enhanced returns and comprehensive business support.",
     features: [
       "Major ownership stake",
-
       "Premium revenue sharing",
-
       "Full brand licensing",
-
       "Priority support team",
-
       "Advanced marketing support",
-
       "Executive training programs",
     ],
-
     roi: "40-50%",
-
     duration: "12-18 months",
-
     fractionsAvailable: 5,
-
     roiAmount: "₹1,20,000",
   },
-
   {
     id: "standard",
-
     name: "Standard",
-
     price: "₹1,87,000",
-
-    backgroundImage: "/assets/c3740c9d-6266-42f2-b72b-62207fda440e.png", // Standard plan bg image
-
-    cardImage: "/assets/c3740c9d-6266-42f2-b72b-62207fda440e.png", // Using same as background
-
-    description:
-      "Balanced investment with substantial returns and moderate involvement.",
-
+    backgroundImage: "/assets/c3740c9d-6266-42f2-b72b-62207fda440e.png",
+    cardImage: "/assets/c3740c9d-6266-42f2-b72b-62207fda440e.png",
+    description: "Balanced investment with substantial returns and moderate involvement.",
     features: [
       "Significant ownership stake",
-
       "Revenue sharing model",
-
       "Brand licensing rights",
-
       "Dedicated support team",
-
       "Marketing assistance",
-
       "Comprehensive training",
     ],
-
     roi: "40-50%",
-
     duration: "12-18 months",
-
     fractionsAvailable: 8,
-
     roiAmount: "₹74,800",
   },
-
   {
     id: "basic",
-
     name: "Basic",
-
     price: "₹30,000",
-
-    backgroundImage: "/assets/61e25541-b69a-45bb-978d-d44ffe95fb1e.png", // Basic plan background image
-
-    cardImage: "/assets/61e25541-b69a-45bb-978d-d44ffe95fb1e.png", // Using same as background
-
-    description:
-      "Entry-level investment perfect for first-time franchise investors.",
-
+    backgroundImage: "/assets/61e25541-b69a-45bb-978d-d44ffe95fb1e.png",
+    cardImage: "/assets/61e25541-b69a-45bb-978d-d44ffe95fb1e.png",
+    description: "Entry-level investment perfect for first-time franchise investors.",
     features: [
       "Fractional ownership",
-
       "Profit sharing model",
-
       "Brand association",
-
       "Basic support included",
-
       "Online training access",
-
       "Community membership",
     ],
-
     roi: "40-50%",
-
     duration: "12-18 months",
-
     fractionsAvailable: 50,
-
     roiAmount: "₹12,000",
   },
 ];
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export default function OwnAFractionPage(_props: IOwnAFractionPageProps) {
   const [selectedPlan, setSelectedPlan] = useState<InvestmentPlan | null>(null);
   const [showPlanDetail, setShowPlanDetail] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
 
-  const navigate = useNavigate(); // Initialize useNavigate
+  const navigate = useNavigate();
 
   const handleNavigation = (path: string) => {
     navigate(path);
-    setIsMobileMenuOpen(false); // Close menu on link click
+    setIsMobileMenuOpen(false);
   };
 
   const MobileNavLink: React.FC<{ path: string; label: string }> = ({
@@ -213,10 +144,9 @@ export default function OwnAFractionPage(_props: IOwnAFractionPageProps) {
     if (selectedPlan && selectedPlan.backgroundImage) {
       return selectedPlan.backgroundImage;
     }
-    return "/assets/2f919a80-5e5c-404a-b8c5-7d47af7ea92e.png"; // Default left side background
+    return "/assets/2f919a80-5e5c-404a-b8c5-7d47af7ea92e.png";
   };
 
-  // If a plan is selected and we want to show detail view, render the PlanDetailView component
   if (showPlanDetail && selectedPlan) {
     return (
       <AnimatePresence mode="wait">
@@ -234,12 +164,11 @@ export default function OwnAFractionPage(_props: IOwnAFractionPageProps) {
         exit={{ opacity: 0, y: -20 }}
         transition={{ duration: 0.4, ease: "easeOut" }}
       >
-        {/* --- Mobile Full-Screen Overlay Menu --- */}
+        {/* Mobile Full-Screen Overlay Menu */}
         {isMobileMenuOpen && (
           <div className="fixed inset-0 bg-gray-900 bg-opacity-95 z-50 flex flex-col items-center justify-center p-8">
             <div className="flex flex-col items-center space-y-6">
               <MobileNavLink path="/" label="Home" />
-              {/* <MobileNavLink path="/menu" label="Menu" /> */}
               <MobileNavLink path="/shop" label="Shop" />
               <MobileNavLink path="/contact" label="Contact Us" />
 
@@ -252,29 +181,8 @@ export default function OwnAFractionPage(_props: IOwnAFractionPageProps) {
                 </div>
               </div>
             </div>
-
-            <button
-              onClick={toggleMobileMenu}
-              className="absolute top-6 right-6 p-2 text-white focus:outline-none"
-            >
-              <svg
-                className="w-10 h-10"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M6 18L18 6M6 6l12 12"
-                ></path>
-              </svg>
-            </button>
           </div>
         )}
-        {/* --- END Mobile Full-Screen Overlay Menu --- */}
 
         {/* Left Panel - Hero Section */}
         <div className="w-full lg:w-1/2 h-64 sm:h-80 lg:h-screen relative">
@@ -284,26 +192,25 @@ export default function OwnAFractionPage(_props: IOwnAFractionPageProps) {
           >
             <div className="w-full h-full bg-black bg-opacity-30 flex flex-col justify-between items-start p-4 lg:p-0">
               <div className="flex flex-col items-center w-full lg:flex-1 lg:justify-center">
-                {/* Logo Section - Uses /assets/logo.png */}
-                <div className="flex justify-center w-full mt-2 lg:mt-6 mb-8 lg:mb-32 relative">
+                {/* Logo Section */}
+                <div className="flex justify-center w-full mt-16 lg:mt-6 mb-8 lg:mb-32 relative">
                   <div className="relative w-[15vw] h-[15vw] max-w-[100px] max-h-[100px] md:w-[10vw] md:h-[10vw] md:max-w-[150px] md:max-h-[150px] z-10">
                     <img
-                      src="/assets/logo.png" // Updated to use your specified logo asset
+                      src="/assets/logo.png"
                       className="w-full h-full absolute p-2 md:p-3"
                       alt="MrKadalai Logo"
                     />
-                    {/* Removed complex nested logo icons */}
                   </div>
                 </div>
 
-                {/* Tagline - FLUID TYPOGRAPHY */}
+                {/* Tagline */}
                 <div className="flex justify-center w-full">
                   <div className="font-satisfy text-center text-[min(4vw,32px)] lg:text-6xl text-primary-gold tracking-tight font-normal">
                     <span>Join the</span>
                   </div>
                 </div>
 
-                {/* Main Title - FLUID TYPOGRAPHY */}
+                {/* Main Title */}
                 <div className="flex justify-center w-full">
                   <div className="font-ulm text-center text-[min(10vw,48px)] lg:text-8xl text-white tracking-tight font-extrabold">
                     <span>Ownership</span>
@@ -322,15 +229,15 @@ export default function OwnAFractionPage(_props: IOwnAFractionPageProps) {
         {/* Right Panel - Content */}
         <div className="w-full lg:w-1/2 min-h-screen lg:h-screen bg-primary-dark flex flex-col p-4 sm:p-6 lg:p-8 overflow-y-auto">
           <div className="max-w-2xl mx-auto w-full">
-            {/* Mobile Navigation - POSITIONED CORRECTLY */}
-            <div className="lg:hidden mb-6 z-30">
+            {/* Mobile Navigation - HIDDEN, uses fixed button */}
+            <div className="lg:hidden mb-20">
               <NavigationBar
                 isMobileOpen={isMobileMenuOpen}
                 onMobileToggle={toggleMobileMenu}
               />
             </div>
 
-            {/* Header - FLUID TYPOGRAPHY */}
+            {/* Header */}
             <div className="mb-6 lg:mb-8">
               <h1 className="font-ulm text-2xl sm:text-3xl lg:text-4xl text-white font-medium mb-4 lg:mb-8 tracking-tight">
                 Join the Ownership
@@ -354,11 +261,11 @@ export default function OwnAFractionPage(_props: IOwnAFractionPageProps) {
               </div>
             </div>
 
-            {/* Start Journey Button - IMPROVED RESPONSIVE HEIGHT/TEXT */}
+            {/* Start Journey Button */}
             <button
               className="w-full h-16 lg:h-24 rounded-2xl bg-primary-gold bg-opacity-90 hover:bg-opacity-100 transition-all duration-300 flex items-center justify-center mb-8 lg:mb-16"
               onClick={() => {
-                handlePlanSelection(investmentPlans[3]); // Basic plan is at index 3
+                handlePlanSelection(investmentPlans[3]);
               }}
             >
               <span className="font-ulm text-xl sm:text-2xl lg:text-4xl text-white font-bold tracking-tight">
@@ -366,7 +273,7 @@ export default function OwnAFractionPage(_props: IOwnAFractionPageProps) {
               </span>
             </button>
 
-            {/* Success Story Section - FLUID TYPOGRAPHY/IMAGE SIZING */}
+            {/* Success Story Section */}
             <div className="mb-6 lg:mb-10">
               <h2 className="font-ulm text-2xl sm:text-3xl lg:text-4xl text-white font-medium mb-4 lg:mb-6 tracking-tight leading-tight">
                 A Milestone in Our Journey – Our First Successful Outlet at CIT

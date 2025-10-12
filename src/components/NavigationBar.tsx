@@ -12,8 +12,6 @@ export default function NavigationBar({ className = "", isMobileOpen = false, on
 
   const handleNavigation = (path: string) => {
     navigate(path);
-    // If we're toggling, close the menu after navigation
-    if (onMobileToggle) onMobileToggle(); 
   };
 
   const NavItem: React.FC<{ path: string; label: string }> = ({ path, label }) => (
@@ -37,29 +35,24 @@ export default function NavigationBar({ className = "", isMobileOpen = false, on
   );
 
   return (
-    // The max-w-5xl helps center the bar on very large screens
     <div className={`w-full max-w-4xl ${className} relative`}>
       {/* Desktop/Tablet Navigation Bar - Visible on Large Screens */}
       <div className="hidden lg:flex w-full h-20 lg:h-28 rounded-[50px] bg-white mx-auto justify-between items-center px-4 md:px-14 shadow-lg">
         <NavItem path="/" label="Home" />
-        {/* The 'Menu' NavItem has been removed from here: <NavItem path="/menu" label="Menu" /> */}
         <NavItem path="/shop" label="Shop" /> 
         <NavItem path="/contact" label="Contact Us" />
         <ActionButton path="/invest" label="Own a Fraction" />
       </div>
 
-      {/* Mobile Menu Button - Visible on Small Screens */}
-      <div className='lg:hidden w-full h-16 rounded-[50px] bg-white flex justify-between items-center px-6 shadow-xl'>
-        <div className="font-ulm text-xl font-bold text-black tracking-wide">
-          MENU
-        </div>
+      {/* Mobile Menu Button - FIXED POSITION IN TOP RIGHT */}
+      <div className='lg:hidden fixed top-4 right-4 z-40'>
         <button 
           onClick={onMobileToggle}
-          className="p-2 text-black focus:outline-none z-50" 
+          className="w-14 h-14 rounded-full bg-white shadow-xl flex items-center justify-center text-black focus:outline-none hover:bg-gray-100 transition-colors duration-300" 
+          style={{ pointerEvents: 'auto' }}
         >
-          {/* Hamburger Icon */}
-          <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" 
+          <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" 
                   d={isMobileOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"}></path>
           </svg>
         </button>
